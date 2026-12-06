@@ -44,5 +44,8 @@
     "sources/gar-my-friend/application",
     "sources/gar-my-friend/firmware",
     "sources/gar-my-friend/shared"
-  ]
+  ],
+  "evv": {
+    "target_build": "scripts/product-target-build.sh"
+  }
 }
