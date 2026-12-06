@@ -1,12 +1,15 @@
 #!/bin/sh
 set -eu
 APP=/home/gar/GarMyFriend-LyraZeroW
-RUNTIME="$APP/sources/gar-tools/targets/linux-device/runtime"
 HARDWARE_RELATIVE=$(node -e 'process.stdout.write(require(process.argv[1]).hardware.simulation)' "$APP/product.json")
+APP_RELATIVE=$(node -e 'process.stdout.write(require(process.argv[1]).components.application)' "$APP/product.json")
+TOOLS_RELATIVE=$(node -e 'process.stdout.write(require(process.argv[1]).components.tools)' "$APP/product.json")
+RUNTIME="$APP/$TOOLS_RELATIVE/targets/linux-device/runtime"
 export GAR_HARDWARE_DIR="$APP/$HARDWARE_RELATIVE"
-GPIO_CHIP=$(node "$APP/sources/gar-my-friend/application/hardware.cjs" --value chip)
-SPI_DEVICE=$(node "$APP/sources/gar-my-friend/application/hardware.cjs" --value spi)
-LCD_DC=$(node "$APP/sources/gar-my-friend/application/hardware.cjs" --value dc)
+hardware_reader="$APP/$APP_RELATIVE/application/hardware.cjs"
+GPIO_CHIP=$(node "$hardware_reader" --value chip)
+SPI_DEVICE=$(node "$hardware_reader" --value spi)
+LCD_DC=$(node "$hardware_reader" --value dc)
 modprobe cuse
 modprobe gpio-sim
 mountpoint -q /sys/kernel/config || mount -t configfs none /sys/kernel/config
