@@ -20,6 +20,13 @@ Run shell build hooks from Linux or WSL.
 
 These build commands produce local artifacts. See the original Product instructions below for environment prerequisites and deployment.
 
+### Linux / WSL 上のローカル WebPanel
+
+`evv product build --for simulation` で仮想周辺機器をビルドします。
+専用 Linux ゲストの root 環境で `evv product sim start` を実行し、
+[localhost:8794](http://127.0.0.1:8794/) を開きます。`evv product sim test` で
+ネイティブの SPI 描画と仮想エンコーダーを確認し、`evv product sim stop` で終了します。
+
 ## GarMyFriend-LyraZeroW
 <!-- board-composition -->
 このProductは **アプリ + gar-tools + 基板定義** の3つをsubmoduleで組み合わせます。
