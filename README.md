@@ -16,7 +16,7 @@ evv product validate
 evv product build
 ```
 
-Run shell build hooks from Linux or WSL.
+Run shell build hooks from Linux or WSL. For the optional static build, see [Linux ARMv7 cross-build without the vendor SDK](#linux-armv7-cross-build-without-the-vendor-sdk).
 
 These build commands produce local artifacts. See the original Product instructions below for environment prerequisites and deployment.
 
@@ -114,3 +114,19 @@ Orange Pi用の基板資産は別の基板リポジトリに分離し、このPr
 
 基底Product：[GarMyFriend-OrangePiZero2W](https://github.com/ThousandsOfTies/GarMyFriend-OrangePiZero2W)。
 共通アプリ：[gar-my-friend](https://github.com/ThousandsOfTies/gar-my-friend)。
+
+## Linux ARMv7 cross-build without the vendor SDK
+
+On Debian, install `gcc-arm-linux-gnueabihf`, `g++-arm-linux-gnueabihf`,
+`libc6-dev-armhf-cross` and `binutils-arm-linux-gnueabihf`. From a clean checkout:
+
+```sh
+evv product validate
+EVV_ARMHF_STATIC=1 evv product build
+```
+
+The opt-in build uses the same application, GPIO/SPI wiring, board profile,
+ARM hard-float checks and package builder. Both native helpers are statically
+linked for ARMv7. The target still needs its configured Node runtime.
+The package path `artifacts/from-codespace` must be unused. With the variable
+unset, the existing GAR_BOARD_SDK build is unchanged. Verify on hardware before deployment.
