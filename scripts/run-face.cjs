@@ -4,5 +4,5 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const product=require('../product.json');
 process.env.GAR_HARDWARE_DIR ||= path.join(root,product.hardware.simulation);
-process.env.GAR_BIN_DIR ||= path.join(root,'build');
+process.env.EVV_BIN_DIR ||= path.join(root,'build');
 require(path.join(root,product.components.application,'application','face.cjs'));

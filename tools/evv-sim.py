@@ -42,7 +42,7 @@ def build():
     subprocess.run([sys.executable, str(ROOT / "tools/product.py"), "hardware",
                     "--environment", "simulation"], check=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, GAR_TOOLS_ROOT=str(TOOLS), GAR_BUILD_DIR=str(OUTPUT))
+    env = dict(os.environ, GAR_TOOLS_ROOT=str(TOOLS), EVV_BUILD_DIR=str(OUTPUT))
     subprocess.run(["sh", str(APP / PRODUCT["build"]["script"])], env=env, check=True)
     build_devices(RUNTIME, OUTPUT, HARDWARE)
     print(OUTPUT)
@@ -55,7 +55,7 @@ def run():
         sim.start_bridge()
         sim.start_stubs()
         sim.launch(["node", str(ROOT / PRODUCT["launch"]["entrypoint"])],
-                   env={"GAR_BIN_DIR": str(OUTPUT), "GAR_FRIEND_LIVE": "0"})
+                   env={"EVV_BIN_DIR": str(OUTPUT), "EVV_FRIEND_LIVE": "0"})
         sim.launch(["node", str(ROOT / "simulation/server.cjs"), "--port", str(endpoint(HEALTH).port)],
                    env={"GAR_SIM_ENVIRONMENT": "evv-wsl", "ROBOT_PANEL_ORIGIN": ""})
         until(lambda: healthy(HEALTH), children=sim.children)

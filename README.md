@@ -128,4 +128,4 @@ The opt-in build uses the same application, GPIO/SPI wiring, board profile,
 ARM hard-float checks and package builder. Both native helpers are statically
 linked for ARMv7. The target still needs its configured Node runtime.
 The package path `artifacts/from-codespace` must be unused. With the variable
-unset, the existing GAR_BOARD_SDK build is unchanged. Verify on hardware before deployment.
+unset, the existing EVV_BOARD_SDK build is unchanged. Verify on hardware before deployment.

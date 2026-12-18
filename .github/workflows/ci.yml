@@ -22,7 +22,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential libfuse3-dev
-          GAR_TOOLS_ROOT="$PWD/repos/tools" GAR_BUILD_DIR="$PWD/build" sh repos/app/tools/build-native.sh
+          GAR_TOOLS_ROOT="$PWD/repos/tools" EVV_BUILD_DIR="$PWD/build" sh repos/app/tools/build-native.sh
           make -C repos/tools/targets/linux-device/runtime/gc9a01-stub CC=gcc BIN="$PWD/build/cuse_spi_gc9a01"
           make -C repos/tools/targets/linux-device/runtime/gc9a01-output check HOSTCC=gcc
           make -C repos/tools/targets/linux-device/runtime/rotary-input check HOSTCC=gcc
