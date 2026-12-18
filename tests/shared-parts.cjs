@@ -5,7 +5,7 @@ const {spawn}=require('node:child_process');
 const path=require('node:path');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const shared=path.resolve(__dirname,'../sources/gar-tools/web-simulator');
+const shared=path.resolve(__dirname,'../repos/tools/web-simulator');
 const reports=[];
 (async()=>{
   const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,headless:true});

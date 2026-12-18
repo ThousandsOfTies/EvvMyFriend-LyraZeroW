@@ -3,7 +3,7 @@ import sys
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'sources/gar-tools/composition'))
+sys.path.insert(0,str(ROOT/'repos/tools/composition'))
 from product import Product
 from package import configure_script, render_service
 

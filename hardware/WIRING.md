@@ -92,7 +92,7 @@ WebPanelは液晶とノブの2部品だけを既存と同じ構成で使いま�
 | GPIOの読取・回転判定 | gar-toolsの`targets/linux-device/runtime/rotary-input/` | chip・offset・pullをCSVで指定 |
 | 液晶の初期化 | gar-toolsの`targets/linux-device/runtime/gc9a01-output/` | SPI・DC・RSTをCSVで指定 |
 | 仮想デバイス・Bridge | gar-toolsのGC9A01 CUSEドライバとWeb Bridge | 独立したVMと仮想配線を構成 |
-| 表情とアニメーション | 共通アプリ`gar-my-friend` | 共通アプリの改変は現時点で不要 |
+| 表情とアニメーション | 共通アプリ`evv-app-my-friend` | 共通アプリの改変は現時点で不要 |
 
 `hardware/gpio.csv`・`spi.csv`は実機用の正本で、DC=3・RST=4・ノブ=5/6/7を指定します。
 仮想側はこの割当を引き継ぎ、`simulation-overrides.csv`から`.gar/hardware/simulation/`へ生成します。
@@ -106,7 +106,7 @@ WebPanelは液晶とノブの2部品だけを既存と同じ構成で使いま�
 - [公式ピン図](https://www.luckfox.com/image/catalog/development-board/Luckfox-Lyra-Zero-W/Luckfox-Lyra-Zero-W-inter.jpg)
 - [luckfox-configのSPI設定例](https://wiki.luckfox.com/Luckfox-Lyra/luckfox-config/#34-spi-configuration)
 - [購入ページ：ASIN B0FD9MXZST](https://www.amazon.co.jp/dp/B0FD9MXZST)
-- [既存の液晶・ノブの確認記録](https://github.com/ThousandsOfTies/GarMyFriend-OrangePiZero2W/tree/main/hardware/modules)
+- [既存の液晶・ノブの確認記録](https://github.com/ThousandsOfTies/EvvMyFriend-OrangePiZero2W/tree/main/hardware/modules)
 
 公式ピン図のRM_IO割当と、公式SPI設定例を組み合わせたProductの配線案です。
 購入済みの液晶・ノブは既存Productでの同定記録を引き継ぎ、Zero W上の動作確認と区別します。

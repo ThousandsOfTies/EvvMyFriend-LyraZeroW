@@ -2,7 +2,7 @@
 
 ## 構成
 
-- Product: `GarMyFriend-LyraZeroW`
+- Product: `EvvMyFriend-LyraZeroW`
 - VM: `gar-myfriend-lyra-zero-w-sim`（x86_64 Ubuntu、1 CPU、1GB）
 - SSH: `127.0.0.1:2232`
 - WebPanel: `http://127.0.0.1:8774`

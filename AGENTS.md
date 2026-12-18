@@ -1,4 +1,4 @@
-# GarMyFriend-LyraZeroW scope
+# EvvMyFriend-LyraZeroW scope
 
 Current stage: Linux simulator and physical Lyra Zero W bring-up. The owner has
 connected the board selected in `.gar/device.json` by USB and completed the documented wiring.
@@ -19,16 +19,16 @@ GC9A01 face display and a rotary encoder. Preserve the shared parts' appearance
 and basic input. Do not add dashboards, sensor controls, servos, scenarios,
 record/replay, direct expression selectors or execution controls to this scope.
 
-Application behavior belongs in the `gar-my-friend` submodule at
-`sources/gar-my-friend/application/`. Keep Product launch configuration in
+Application behavior belongs in the `evv-app-my-friend` submodule at
+`repos/app/application/`. Keep Product launch configuration in
 `scripts/run-face.cjs`; it must not choose expressions. The face application reads
 GPIO and writes SPI and must operate independently of the WebPanel process.
 `simulation/` and `simulator/` relay physical input and driver-produced pixels;
 they must not choose expressions, animate faces or generate application output.
 
-Pin `sources/gar-my-friend` and `sources/gar-tools` to exact commits.
+Pin `repos/app` and `repos/tools` to exact commits.
 Commit and push shared changes before updating Product pointers.
-Reuse gar-tools through the submodule. Keep reusable hardware models there,
+Reuse evv-tools through the submodule. Keep reusable hardware models there,
 Product wiring and face behavior here. Follow the submodule's Web simulator
 design guidance when changing the part composition.
 
@@ -40,8 +40,8 @@ offsets. Application and virtual driver startup must read I/O values from CSV.
 
 ## Board composition
 
-The current user-selected architecture pins application, gar-tools and a separate board repository.
+The current user-selected architecture pins application, evv-tools and a separate board repository.
 Read `product.json` and `docs/COMPOSITION.md`. Board/OS/resource/toolchain facts belong to
-`sources/board-lyra-zero-w/`; Product wiring and runtime choices stay here.
-Keep Product hooks thin; generic build/deployment/startup mechanisms belong in gar-tools.
+`repos/board/`; Product wiring and runtime choices stay here.
+Keep Product hooks thin; generic build/deployment/startup mechanisms belong in evv-tools.
 Never commit `.gar/device.json` or SDK/ROM/compiler bytes. Do not operate a board to test an offline refactor.

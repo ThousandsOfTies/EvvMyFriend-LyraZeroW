@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {execFileSync}=require('node:child_process');
-const {loadHardware}=require('../sources/gar-my-friend/application/hardware.cjs');
+const {loadHardware}=require('../repos/app/application/hardware.cjs');
 const root=path.resolve(__dirname,'..');
 
 test('Product binds one common application to simulated and physical Lyra Zero W GPIO/SPI',()=>{

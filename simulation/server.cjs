@@ -46,7 +46,7 @@ function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,p
         let directory,relative;
         if(route==='/'){directory='simulator';relative='index.html';}
         else if(route.startsWith('/simulator/')){directory='simulator';relative=route.slice(11);}
-        else if(route.startsWith('/gar-components/')&&parts.has(route.slice(16))){directory='sources/gar-tools/web-simulator/components';relative=route.slice(16);}
+        else if(route.startsWith('/gar-components/')&&parts.has(route.slice(16))){directory='repos/tools/web-simulator/components';relative=route.slice(16);}
         else throw new RequestError('Not found',404);
         let allowed,file;try{allowed=fs.realpathSync(path.join(root,directory));file=fs.realpathSync(path.resolve(allowed,relative));}catch{throw new RequestError('Not found',404);}
         if(!inside(root,allowed)||!inside(allowed,file)||!fs.statSync(file).isFile())throw new RequestError('Path outside public files',403);

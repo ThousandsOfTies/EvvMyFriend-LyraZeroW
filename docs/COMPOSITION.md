@@ -4,9 +4,9 @@
 
 | 役割 | submodule | 所有するもの |
 | --- | --- | --- |
-| アプリ | `sources/gar-my-friend` | 表情・まばたき・描画・GPIO/SPIによるアプリ入出力 |
-| 共通機構 | `sources/gar-tools` | 汎用デバイス処理、構成の検査、ビルド・配布物・起動ファイルの生成 |
-| 基板 | `sources/board-lyra-zero-w` | ピン資源、対応OS・ABI、SDKレイアウト、起動順、基板固有資産 |
+| アプリ | `repos/app` | 表情・まばたき・描画・GPIO/SPIによるアプリ入出力 |
+| 共通機構 | `repos/tools` | 汎用デバイス処理、構成の検査、ビルド・配布物・起動ファイルの生成 |
+| 基板 | `repos/board` | ピン資源、対応OS・ABI、SDKレイアウト、起動順、基板固有資産 |
 
 組み立て指定は[product.json](../product.json)です。アプリと共通機構はOrange Pi版・Lyra版で同じソースを使い、基板と配線を選び替えます。
 基板の資源表は確認済みの一部端子に限られます。全端子の保証ではありません。
@@ -14,8 +14,8 @@
 ## 手元で見る
 
 ```sh
-git clone --recurse-submodules https://github.com/ThousandsOfTies/GarMyFriend-LyraZeroW.git
-cd GarMyFriend-LyraZeroW
+git clone --recurse-submodules https://github.com/ThousandsOfTies/EvvMyFriend-LyraZeroW.git
+cd EvvMyFriend-LyraZeroW
 python tools/product.py describe
 python tools/product.py validate
 ```
@@ -46,7 +46,7 @@ SDK、ROM、コンパイラー本体は同梱しません。新しい配布物�
 - 基板repo: どの端子・SPI・OS・toolchainを利用できるか。
 - Productの`hardware/`: そのうちどの端子へ液晶とノブを接続し、どの速度・デバウンス値で使うか。
 - アプリrepo: ノブの入力にどう反応して何を描画するか。
-- gar-tools: 指定を読み、検査・ビルド・起動管理をどう実行するか。
+- evv-tools: 指定を読み、検査・ビルド・起動管理をどう実行するか。
 
 従来のGAR Target Packの探索・transportは今回変更していません。新設したProduct build hookは
 同じ構成エンジンを呼びますが、GAR標準CLIで両基板を選択して実機へdeployする全経路の検証は別です。

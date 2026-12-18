@@ -1,4 +1,4 @@
-name: GarMyFriend-LyraZeroW
+name: EvvMyFriend-LyraZeroW
 on:
   push:
     branches: [main]
@@ -22,8 +22,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential libfuse3-dev
-          GAR_TOOLS_ROOT="$PWD/sources/gar-tools" GAR_BUILD_DIR="$PWD/build" sh sources/gar-my-friend/tools/build-native.sh
-          make -C sources/gar-tools/targets/linux-device/runtime/gc9a01-stub CC=gcc BIN="$PWD/build/cuse_spi_gc9a01"
-          make -C sources/gar-tools/targets/linux-device/runtime/gc9a01-output check HOSTCC=gcc
-          make -C sources/gar-tools/targets/linux-device/runtime/rotary-input check HOSTCC=gcc
+          GAR_TOOLS_ROOT="$PWD/repos/tools" GAR_BUILD_DIR="$PWD/build" sh repos/app/tools/build-native.sh
+          make -C repos/tools/targets/linux-device/runtime/gc9a01-stub CC=gcc BIN="$PWD/build/cuse_spi_gc9a01"
+          make -C repos/tools/targets/linux-device/runtime/gc9a01-output check HOSTCC=gcc
+          make -C repos/tools/targets/linux-device/runtime/rotary-input check HOSTCC=gcc
           python3 tools/product.py build --native

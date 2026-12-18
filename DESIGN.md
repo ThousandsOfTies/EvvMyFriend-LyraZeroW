@@ -5,9 +5,9 @@ WebPanelの範囲はGC9A01円形液晶とKY-040ノブの2点です。
 
 | 所有者 | 役割 |
 | --- | --- |
-| gar-my-friend | 表情データ、選択、補間、まばたき、描画、GPIO/SPIアプリI/O |
-| gar-tools | 汎用GPIO回転読取、GC9A01初期化、CUSE SPIドライバ、Bridge、表示・ノブWeb Components |
-| gar-board-lyra-zero-w | 基板の資源、OS・ABI、SDKレイアウト、起動順、基板準備の指定 |
+| evv-app-my-friend | 表情データ、選択、補間、まばたき、描画、GPIO/SPIアプリI/O |
+| evv-tools | 汎用GPIO回転読取、GC9A01初期化、CUSE SPIドライバ、Bridge、表示・ノブWeb Components |
+| evv-board-lyra-zero-w | 基板の資源、OS・ABI、SDKレイアウト、起動順、基板準備の指定 |
 | Product hardware | 型番、Zero Wの配線案、仮想・物理のCSV割当 |
 | Product simulation | 共有Bridgeからの画素受信とGPIO入力の中継、Panelへの部品配置 |
 | Product tools / infra | 専用VM・ローカル接続、共通のビルド・配布・起動管理へ渡すProduct指定 |

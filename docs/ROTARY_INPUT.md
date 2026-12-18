@@ -38,7 +38,7 @@ SDKの割り込み処理とイベント生成の間で番号の対応が崩れ�
 実行中カーネル内の発生経路はまだ確定していません。
 
 修正コミットは
-[`e97fbca`](https://github.com/ThousandsOfTies/gar-tools/commit/e97fbca51bdee499893f6df2c8eaac2f94a9c225)です。
+[`e97fbca`](https://github.com/ThousandsOfTies/evv-tools/commit/e97fbca51bdee499893f6df2c8eaac2f94a9c225)です。
 GPIOイベントの仕様は[Linux GPIO v2の資料](https://docs.kernel.org/userspace-api/gpio/gpio-v2-line-event-read.html)を参照してください。
 
 ## 検証と範囲
@@ -47,7 +47,7 @@ GPIOイベントの仕様は[Linux GPIO v2の資料](https://docs.kernel.org/use
 端子ごとの欠落・最初の読取前の欠落・32ビット番号の周回をテストしました。
 ARMv7版をビルドし、実機の顔アプリで20クリックすべてと押下を記録しました。
 利用者も毎クリックの表情切替を確認しました。
-共有リポジトリの[自動検査とビルド](https://github.com/ThousandsOfTies/gar-tools/actions/runs/41165495253)も通過しました。
+共有リポジトリの[自動検査とビルド](https://github.com/ThousandsOfTies/evv-tools/actions/runs/41165495253)も通過しました。
 
 約1秒間隔の20クリックでの確認結果です。高速連続回転の追従限界を測定した結果ではありません。
 記録は`artifacts/rotary-irq-edges.log`、`rotary-irq-app.log`、`rotary-fixed-app.log`と
@@ -140,15 +140,15 @@ gar-toolsの端子別番号による回避策とその専用ファイルを削�
 | 再起動後の初期化 | GPIO ready・液晶の初回フレームを確認 |
 
 共有読取の設定・デコーダーテスト、共通アプリ6テスト、Product2テストと
-[共有リポジトリの自動検査・ビルド](https://github.com/ThousandsOfTies/gar-tools/actions/runs/41186962418)を通過しました。
+[共有リポジトリの自動検査・ビルド](https://github.com/ThousandsOfTies/evv-tools/actions/runs/41186962418)を通過しました。
 高速回転での追従限界は今回測っていません。1000µsは要求値であり、
 カーネルのソフトウェアフィルターが使われるため、実際の安定待ち時間は
 タイマー精度とスケジューリングに依存します。
 
 現在固定する共有ソース:
 
-- gar-tools: `6a37712b2b3d5157d4e64b6084f0b685b3e09593`
-- gar-my-friend: `09c365f2896ccfd7b28887da59f2b6a9d7b15fec`
+- evv-tools: `6a37712b2b3d5157d4e64b6084f0b685b3e09593`
+- evv-app-my-friend: `09c365f2896ccfd7b28887da59f2b6a9d7b15fec`
 
 実機の入力ログは`artifacts/rotary-debounce-production-input.log`、
 再起動記録は`rotary-debounce-production-reboot.json`、

@@ -5,8 +5,8 @@
 
 | ソース | 固定コミット |
 | --- | --- |
-| gar-my-friend | `09c365f2896ccfd7b28887da59f2b6a9d7b15fec` |
-| gar-tools | `782363fd5b6020bf12a5d8448de5ecf6166609a9` |
+| evv-app-my-friend | `09c365f2896ccfd7b28887da59f2b6a9d7b15fec` |
+| evv-tools | `782363fd5b6020bf12a5d8448de5ecf6166609a9` |
 
 ## 共用する実装
 
@@ -74,8 +74,8 @@ Lyraの物理プロファイルだけが`debounce_us=1000`を指定し、設定�
 
 ## 2026-11-01の基板コンポジション
 
-基板情報を`gar-board-lyra-zero-w`へ分離し、Productの3つ目のsubmoduleとして固定しました。
-`product.json`が共通アプリ・gar-tools・基板プロファイルと配線CSVを組み合わせます。
+基板情報を`evv-board-lyra-zero-w`へ分離し、Productの3つ目のsubmoduleとして固定しました。
+`product.json`が共通アプリ・evv-tools・基板プロファイルと配線CSVを組み合わせます。
 導入・起動ファイルの生成はgar-toolsの`composition/`へ移し、Productの入口は委譲だけにしました。
 新しい構成での実機再導入は未実施です。[構成の説明](COMPOSITION.md)を参照してください。
 

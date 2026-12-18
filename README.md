@@ -2,7 +2,6 @@
 
 ## Embedded Workbench
 
-This Product is based on [`GarMyFriend-LyraZeroW`](https://github.com/ThousandsOfTies/GarMyFriend-LyraZeroW).
 `product.json` pins the existing application, board and shared tools through
 Git submodules. The Product keeps the board profile and wiring used by the
 original deployment and simulation tools.
@@ -27,9 +26,9 @@ These build commands produce local artifacts. See the original Product instructi
 [localhost:8794](http://127.0.0.1:8794/) を開きます。`evv product sim test` で
 ネイティブの SPI 描画と仮想エンコーダーを確認し、`evv product sim stop` で終了します。
 
-## GarMyFriend-LyraZeroW
+## EvvMyFriend-LyraZeroW
 <!-- board-composition -->
-このProductは **アプリ + gar-tools + 基板定義** の3つをsubmoduleで組み合わせます。
+このProductは **アプリ + evv-tools + 基板定義** の3つをsubmoduleで組み合わせます。
 組み立て指定は[product.json](product.json)、所有範囲と生成物は[構成の説明](docs/COMPOSITION.md)で確認できます。
 `npm run compose`で現在選んでいる部品と版を表示します。
 
@@ -88,11 +87,11 @@ WebPanelのKY-040 → 共有Bridge → Linux gpio-sim
 WebPanelのGC9A01 ← 共有Bridge ← GC9A01 CUSE / SPI
 ```
 
-顔の描画と表情は`gar-my-friend`が担当します。WebPanelはノブの入力と、
+顔の描画と表情は`evv-app-my-friend`が担当します。WebPanelはノブの入力と、
 実行アプリがSPIへ書いた画素を受け渡します。WebPanelを止めても顔アプリは動きます。
 
-`gar-my-friend`は`09c365f2896ccfd7b28887da59f2b6a9d7b15fec`、
-`gar-tools`と基板定義の固定コミットは`npm run compose`で確認できます。
+`evv-app-my-friend`は`09c365f2896ccfd7b28887da59f2b6a9d7b15fec`、
+`evv-tools`と基板定義の固定コミットは`npm run compose`で確認できます。
 液晶・ノブのWeb Components、GPIO読取、GC9A01初期化、仮想ドライバとBridgeを共用します。
 [共有部分の確認方法](docs/REUSE.md)
 
@@ -112,8 +111,8 @@ SPIの電気的タイミング、実機性能を再現するものではあり�
 物理ボードは`/dev/gpiochip0`のgpio0と`/dev/spidev0.0`を使用します。
 Orange Pi用の基板資産は別の基板リポジトリに分離し、このProductから取り除きました。
 
-基底Product：[GarMyFriend-OrangePiZero2W](https://github.com/ThousandsOfTies/GarMyFriend-OrangePiZero2W)。
-共通アプリ：[gar-my-friend](https://github.com/ThousandsOfTies/gar-my-friend)。
+基底Product：[EvvMyFriend-OrangePiZero2W](https://github.com/ThousandsOfTies/EvvMyFriend-OrangePiZero2W)。
+共通アプリ：[evv-app-my-friend](https://github.com/ThousandsOfTies/evv-app-my-friend)。
 
 ## Linux ARMv7 cross-build without the vendor SDK
 

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "id": "garmyfriend-lyra-zero-w",
   "components": {
-    "application": "sources/gar-my-friend",
-    "tools": "sources/gar-tools",
-    "board": "sources/board-lyra-zero-w"
+    "application": "repos/app",
+    "tools": "repos/tools",
+    "board": "repos/board"
   },
   "board_profile": "buildroot-2024.02",
   "hardware": {
@@ -41,9 +41,9 @@
     "hardware/spi.csv",
     "hardware/components.csv",
     "hardware/connections.csv",
-    "sources/gar-my-friend/application",
-    "sources/gar-my-friend/firmware",
-    "sources/gar-my-friend/shared"
+    "repos/app/application",
+    "repos/app/firmware",
+    "repos/app/shared"
   ],
   "evv": {
     "target_build": "scripts/product-target-build.sh",
